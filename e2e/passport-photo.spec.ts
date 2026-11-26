@@ -40,12 +40,30 @@ test.describe('Passport and Visa Photo Maker', () => {
     expect(bytes.length).toBeLessThanOrEqual(300_000);
   });
 
-  test('switching to US makes a 2 × 2 inch photo and shows the head range', async ({ page }) => {
+  test('a US browser opens on the 2 × 2 inch photo and shows the head range', async ({ page }) => {
     const frame = await openPdfTool(page, '/forms/passport-photo-maker/', CHOOSE);
     await chooseFile(frame, 'images/portrait-1200x1600.jpg');
-    await frame.getByTestId('photo-type').selectOption('us-passport-photo');
+    await expect(frame.getByTestId('photo-type')).toHaveValue('us-passport-photo');
     await expect(frame.getByTestId('photo-spec')).toContainText('25 to 35 mm');
     const bytes = await make(page, frame);
     expect(readImageHeader(bytes)).toEqual({ format: 'jpeg', width: 1200, height: 1200 });
+  });
+
+  test('DS-160 page makes a square JPG of 240 kB or less', async ({ page }) => {
+    const frame = await openPdfTool(page, '/forms/us-visa-photo-ds-160/', CHOOSE);
+    await chooseFile(frame, 'images/large-4000x3000.jpg');
+    await expect(frame.getByTestId('photo-spec')).toContainText('50% to 69%');
+    const bytes = await make(page, frame);
+    expect(readImageHeader(bytes)).toEqual({ format: 'jpeg', width: 600, height: 600 });
+    expect(bytes.length).toBeLessThanOrEqual(240_000);
+  });
+
+  test('Canadian passport page makes a 50 × 70 mm photo at 600 DPI', async ({ page }) => {
+    const frame = await openPdfTool(page, '/forms/canada-passport-photo/', CHOOSE);
+    await chooseFile(frame, 'images/portrait-1200x1600.jpg');
+    await expect(frame.getByTestId('photo-spec')).toContainText('31 to 36 mm');
+    const bytes = await make(page, frame);
+    expect(readImageHeader(bytes)).toEqual({ format: 'jpeg', width: 1181, height: 1654 });
+    expect(jpegDpi(bytes)).toBe(600);
   });
 });

@@ -20,6 +20,10 @@ const LABELS: Record<string, string> = {
   'india-visa-photo-online': 'Indian visa (online upload)',
   'us-passport-photo': 'US passport or visa (2 × 2 inch)',
   'uk-passport-photo-print': 'UK passport (printed, 35 × 45 mm)',
+  'us-visa-photo-digital': 'US visa, DS-160 upload (600 × 600 px)',
+  'canada-passport-photo-print': 'Canadian passport (printed, 50 × 70 mm)',
+  'australia-passport-photo-print': 'Australian passport (printed, 35 × 45 mm)',
+  'schengen-visa-photo-print': 'Schengen visa (printed, 35 × 45 mm)',
 };
 
 /** Square uploads are made at this side when the spec allows a range. */
@@ -54,9 +58,12 @@ export function toTarget(spec: PortalSpec): PhotoTarget | null {
         : {}),
     };
   }
+  const percent = spec.headHeightPercent
+    ? { head: { min: spec.headHeightPercent.min / 100, max: spec.headHeightPercent.max / 100 } }
+    : {};
   if (dims?.kind === 'square-px-range') {
     const side = Math.min(dims.maxSide, Math.max(dims.minSide, SQUARE_SIDE));
-    return { spec, label, width: side, height: side, ...bytes };
+    return { spec, label, width: side, height: side, ...bytes, ...percent };
   }
   if (dims?.kind === 'exact-px')
     return { spec, label, width: dims.width, height: dims.height, ...bytes };

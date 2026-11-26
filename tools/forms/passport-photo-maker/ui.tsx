@@ -34,13 +34,22 @@ function HeadGuide({ target }: { target: PhotoTarget }) {
   );
 }
 
+/** The passport the main page opens on, from the country in the browser's language. */
+const PASSPORT_FOR: Record<string, string> = {
+  US: 'us-passport-photo',
+  GB: 'uk-passport-photo-print',
+  CA: 'canada-passport-photo-print',
+  AU: 'australia-passport-photo-print',
+};
+
+function startTarget(preset: string | undefined): string {
+  if (PHOTO_TARGETS.some((target) => target.spec.id === preset)) return preset ?? '';
+  const country = navigator.languages.map((tag) => tag.split('-')[1]?.toUpperCase()).find(Boolean);
+  return PASSPORT_FOR[country ?? ''] ?? PHOTO_TARGETS[0]?.spec.id ?? '';
+}
+
 export default function PassportPhotoMaker(props: ToolUiProps) {
-  const [targetId, setTargetId] = useState(
-    () =>
-      PHOTO_TARGETS.find((target) => target.spec.id === props.preset)?.spec.id ??
-      PHOTO_TARGETS[0]?.spec.id ??
-      '',
-  );
+  const [targetId, setTargetId] = useState(() => startTarget(props.preset));
   const target = PHOTO_TARGETS.find((candidate) => candidate.spec.id === targetId);
   const [image, setImage] = useState<{ url: string; size: Size } | null>(null);
   const [crop, setCrop] = useState<Rect | null>(null);
@@ -136,6 +145,14 @@ export default function PassportPhotoMaker(props: ToolUiProps) {
               <dd>
                 {target.spec.headHeightMm.min} to {target.spec.headHeightMm.max} mm, chin to top of
                 head
+              </dd>
+            </>
+          ) : target.spec.headHeightPercent ? (
+            <>
+              <dt class="text-stone-600 dark:text-stone-400">Head</dt>
+              <dd>
+                {target.spec.headHeightPercent.min}% to {target.spec.headHeightPercent.max}% of the
+                height, chin to top of head
               </dd>
             </>
           ) : null}

@@ -11,10 +11,10 @@ export default defineManifest({
   name: 'Passport and Visa Photo Maker',
   h1: 'Make a passport or visa photo',
   tagline:
-    'Turn a phone photo into a passport or visa photo at the exact official size for India, the US or the UK, with a guide for where your head goes.',
+    'Turn a phone photo into a passport or visa photo at the exact official size for India, the US, the UK, Canada, Australia or a Schengen visa, with a guide for where your head goes.',
   seoTitle: 'Passport Photo Maker: India, US, UK sizes, free | NiftyFix',
   seoDescription:
-    'Make a passport or visa photo at the official size: Indian passport 3.5 × 4.5 cm, Indian visa upload, US 2 × 2 inch, UK 35 × 45 mm. Free, nothing uploaded.',
+    'Make a passport or visa photo at the official size: India, US 2 × 2 inch and DS-160, UK, Canada, Australia and Schengen. Free, nothing uploaded.',
   searchAliases: [
     'passport size photo',
     'passport photo maker',
@@ -23,6 +23,10 @@ export default defineManifest({
     'indian passport photo size',
     '2x2 photo',
     '35x45 photo',
+    'ds-160 photo tool',
+    'canada passport photo',
+    'australian passport photo',
+    'schengen visa photo',
   ],
   input: {
     kind: 'files',

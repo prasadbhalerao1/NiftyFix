@@ -40,6 +40,13 @@ export const PortalSpecSchema = v.pipe(
         max: v.pipe(v.number(), v.minValue(1)),
       }),
     ),
+    /** Head height as a percent of the image height, when a digital rule states it that way. */
+    headHeightPercent: v.optional(
+      v.object({
+        min: v.pipe(v.number(), v.minValue(1), v.maxValue(100)),
+        max: v.pipe(v.number(), v.minValue(1), v.maxValue(100)),
+      }),
+    ),
     /**
      * Our pixel size when the source states none (or only a minimum) but the KB
      * range cannot be reached at the tool's default size. Not a portal rule:

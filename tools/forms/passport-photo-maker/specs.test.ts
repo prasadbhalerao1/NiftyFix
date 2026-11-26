@@ -19,6 +19,8 @@ describe('passport photo targets', () => {
     expect(uk?.head?.min).toBeCloseTo(29 / 45);
     expect(uk?.head?.max).toBeCloseTo(34 / 45);
     expect(byId('india-passport-photo-print')?.head).toBeUndefined();
+    expect(byId('us-visa-photo-digital')?.head).toEqual({ min: 0.5, max: 0.69 });
+    expect(byId('canada-passport-photo-print')).toMatchObject({ width: 1181, height: 1654 });
   });
 
   it('makes a square upload inside the allowed range and byte limits', () => {

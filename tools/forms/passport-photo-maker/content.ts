@@ -4,7 +4,7 @@ export default defineContent({
   intro:
     'To make a passport photo online, choose the document, take or pick a photo against a plain light wall, and fit your head into the guide. Passport and visa photos are rejected for small reasons: the wrong print size, a head that is too big or too small, or a file outside the upload limits. The tool makes the photo at the exact size from the official requirements, which we read from the government source and list with the date we checked it.',
   howTo: [
-    'Choose the document: Indian passport, Indian visa, US passport or visa, or UK passport.',
+    'Choose the document: Indian passport or visa, US passport or visa (printed or DS-160 upload), UK, Canadian or Australian passport, or Schengen visa.',
     'Choose a recent, sharp photo of your face against a plain light wall, taken from about 1.5 metres away.',
     'Move and zoom the frame until your head fills the dashed oval: top of the hair at its top, chin at its bottom.',
     'Select "Make photo", check the report, then download. For printed photos, print at 100% (no "fit to page").',
@@ -30,6 +30,26 @@ export default defineContent({
       description:
         '35 mm wide by 45 mm high, with 29 to 34 mm from the chin to the crown of the head, on a plain cream or light grey background, as stated on GOV.UK.',
     },
+    {
+      name: 'US visa, DS-160 upload',
+      description:
+        'A square JPEG from 600 × 600 to 1200 × 1200 pixels, 240 kB or less, in colour, with the head 50% to 69% of the height, as stated on travel.state.gov. Also fits the Diversity Visa entry (600 × 600).',
+    },
+    {
+      name: 'Canadian passport (printed)',
+      description:
+        '50 mm wide by 70 mm high, with the face 31 to 36 mm from chin to crown, on a plain white or light background, as stated on canada.ca.',
+    },
+    {
+      name: 'Australian passport (printed)',
+      description:
+        '35 to 40 mm wide and 45 to 50 mm high, with the face 32 to 36 mm from chin to crown, on plain white or light grey, as stated by the Australian Passport Office. The tool makes 35 × 45 mm.',
+    },
+    {
+      name: 'Schengen visa (printed)',
+      description:
+        '35 mm wide by 45 mm high, the face about two thirds of the photo and no more than 36 mm, on a light plain background, the internationally agreed size Schengen consulates use.',
+    },
   ],
   example: {
     title: 'Example',
@@ -40,14 +60,15 @@ export default defineContent({
   limits: [
     'The background is not changed or removed. Use a plain light wall and even light, with no shadows behind you.',
     'Lighting, expression, glasses and head covering cannot be checked automatically. Compare with the official rules.',
-    'Only these four documents are offered, because we list a size only after reading it on the official source. For other sizes, use the Form Photo Resizer.',
+    'Only these documents are offered, because we list a size only after reading it on the official source. For other sizes, use the Form Photo Resizer.',
+    'Online UK and Canadian passport applications want the original, uncropped photo from the camera, so they are not offered here; upload your original photo to them instead.',
     'Requirements change. Each one shows the date we checked it; confirm on the official site before you apply.',
   ],
   faqs: [
     {
-      question: 'What size is a passport photo in the US, UK and India?',
+      question: 'What size is a passport photo in the US, UK, Canada, Australia and India?',
       answer:
-        'US: 2 x 2 inches (51 x 51 mm). UK: 35 x 45 mm. India: 35 x 45 mm (3.5 x 4.5 cm). Choose the country here and the tool sets the size and where your head goes.',
+        'US: 2 x 2 inches (51 x 51 mm). UK, Australia, India and Schengen visas: 35 x 45 mm. Canada: 50 x 70 mm. Choose the country here and the tool sets the size and where your head goes.',
     },
     {
       question: 'Can I take a passport photo at home with my phone?',
@@ -139,7 +160,84 @@ export default defineContent({
         {
           question: 'Is this for the online UK passport application?',
           answer:
-            'No. The online application has its own digital photo rules on a separate GOV.UK page. This makes the printed photo used for paper applications.',
+            'No. GOV.UK says not to crop a digital photo, because it is cropped for you; upload the original photo of at least 600 × 750 pixels and 50 KB to 10 MB. This page makes the printed photo for paper applications.',
+        },
+      ],
+    },
+    {
+      slug: 'us-visa-photo-ds-160',
+      preset: 'us-visa-photo-digital',
+      label: 'US visa DS-160',
+      h1: 'Make a US visa photo for the DS-160 (600 × 600)',
+      seoTitle: 'DS-160 photo tool: 600x600 US visa photo under 240 KB | NiftyFix',
+      seoDescription:
+        'Make a square US visa photo for the DS-160 upload: 600 × 600 px JPEG under 240 kB, head 50% to 69% of the height. Free, nothing uploaded.',
+      intro:
+        'The DS-160 photo must be a square JPEG between 600 × 600 and 1200 × 1200 pixels, 240 kB or smaller, in colour, with your head 50% to 69% of the image height. This page opens with those rules set, frames your head in the guide and checks the size of the finished file.',
+      faqs: [
+        {
+          question: 'Why does the DS-160 photo upload fail?',
+          answer:
+            'Most failures are a file over 240 kB, a photo that is not square, or a head too small or too large. This tool fixes all three. If the upload says service unavailable or error 503, that is the State Department site, not your photo; try again later.',
+        },
+      ],
+    },
+    {
+      slug: 'canada-passport-photo',
+      preset: 'canada-passport-photo-print',
+      label: 'Canadian passport',
+      h1: 'Make a Canadian passport photo (50 × 70 mm)',
+      seoTitle: 'Canada passport photo size 50 × 70 mm, free maker | NiftyFix',
+      seoDescription:
+        'Make a Canadian passport photo at 50 × 70 mm with the face 31 to 36 mm from chin to crown, ready to print. Free, nothing uploaded.',
+      intro:
+        'Canadian passport photos must be 50 mm wide by 70 mm high (2 × 2¾ inches), with the face 31 to 36 mm from chin to crown, on a plain white or light background. This page opens with that size and a guide for the face.',
+      faqs: [
+        {
+          question: 'Can I print a Canadian passport photo at home?',
+          answer:
+            "No. Canada asks for two identical photos professionally printed on photo paper, with the photographer's date, name and address on the back of one. Make the file here and print it at a photo studio that can stamp it.",
+        },
+        {
+          question: 'What about the photo for renewing online?',
+          answer:
+            "Online renewal needs a digital photo straight from a commercial photographer's camera, uncropped and unedited, so this tool does not make it.",
+        },
+      ],
+    },
+    {
+      slug: 'australian-passport-photo',
+      preset: 'australia-passport-photo-print',
+      label: 'Australian passport',
+      h1: 'Make an Australian passport photo (35 × 45 mm)',
+      seoTitle: 'Australian passport photo 35 × 45 mm, free maker | NiftyFix',
+      seoDescription:
+        'Make an Australian passport photo at 35 × 45 mm with the face 32 to 36 mm, on white or light grey, ready to print. Free, nothing uploaded.',
+      intro:
+        'Australian passport photos must be 35 to 40 mm wide and 45 to 50 mm high, with the face 32 to 36 mm from chin to crown, on plain white or light grey. This page opens at 35 × 45 mm with a guide for the face.',
+      faqs: [
+        {
+          question: 'Where should I print it?',
+          answer:
+            'The Passport Office wants dye-sublimation colour prints on glossy paper of at least 200 gsm, not inkjet prints. Take the file to a photo shop, post office or pharmacy photo counter.',
+        },
+      ],
+    },
+    {
+      slug: 'schengen-visa-photo',
+      preset: 'schengen-visa-photo-print',
+      label: 'Schengen visa',
+      h1: 'Make a Schengen visa photo (35 × 45 mm)',
+      seoTitle: 'Schengen visa photo size 35 × 45 mm, free maker | NiftyFix',
+      seoDescription:
+        'Make a Schengen visa photo at 35 × 45 mm with the face about two thirds of the photo, on a light plain background. Free, nothing uploaded.',
+      intro:
+        'Schengen visa photos are 35 mm wide by 45 mm high, in colour, not older than 6 months, with the face covering about two thirds of the photo and no more than 36 mm high, on a light plain background. This page opens with that size and a guide for the face.',
+      faqs: [
+        {
+          question: 'Is the Schengen visa photo the same for every country?',
+          answer:
+            'The 35 × 45 mm size is the internationally agreed one used for Schengen visas, but a consulate or visa centre (such as VFS or TLScontact) may add its own detail. Check their instructions before you print.',
         },
       ],
     },

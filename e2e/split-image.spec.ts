@@ -65,6 +65,7 @@ test.describe('Split Image into a Grid', () => {
     const frame = await openPdfTool(page, '/image/split-image/', /Choose an image/);
     await frame.getByTestId('file-input').setInputFiles(PHOTO);
     await frame.getByText('Poster', { exact: true }).click();
+    await frame.getByText('A4', { exact: true }).click();
     const { name, bytes } = await save(page, frame);
     expect(name).toBe('portrait-1200x1600-poster.pdf');
     const doc = await PDFDocument.load(bytes);

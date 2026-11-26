@@ -2,7 +2,7 @@ import { defineContent } from '@niftyfix/tool-sdk';
 
 export default defineContent({
   intro:
-    'To convert JPG to PDF, add your photos, put them in order and download one PDF with one image per page. Portals and offices usually ask for documents as a PDF, but your marksheet or ID is a photo on your phone. JPEG and PNG images go in unchanged, at full quality; sideways phone photos are turned upright automatically. Pages can be A4, US Letter, or exactly the size of each image.',
+    'To convert JPG to PDF, add your photos, put them in order and download one PDF with one image per page. Portals and offices usually ask for documents as a PDF, but your marksheet or ID is a photo on your phone. JPEG and PNG images go in unchanged, at full quality; sideways phone photos are turned upright automatically. Pages can be A4, US Letter, or exactly the size of each image; Letter is chosen for you in the US and Canada.',
   howTo: [
     'Choose your images (JPEG, PNG, WebP, AVIF, BMP or GIF). You can add more later.',
     'Put them in order with the arrows. Each image becomes one page.',

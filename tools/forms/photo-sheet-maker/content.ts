@@ -2,10 +2,10 @@ import { defineContent } from '@niftyfix/tool-sdk';
 
 export default defineContent({
   intro:
-    'To print passport photos on one sheet, choose your photo, pick 4 x 6 inch photo paper or A4, and download a print-ready sheet. Forms, admissions, SIM cards and ID cards often want several printed passport photos. Instead of paying a studio again, put many copies on one sheet and print it at any photo shop or at home. The tool fits as many photos as the paper allows, turning the sheet sideways when that fits more, and adds thin guides to cut along.',
+    'To print passport photos on one sheet, choose your photo, pick 4 x 6 inch photo paper, A4 or US Letter, and download a print-ready sheet. Forms, admissions, SIM cards and ID cards often want several printed passport photos. Instead of paying a studio again, put many copies on one sheet and print it at any photo shop or at home. The tool fits as many photos as the paper allows, turning the sheet sideways when that fits more, and adds thin guides to cut along.',
   howTo: [
     'Choose a photo. For the best result, make it in the Passport Photo Maker first so the head size is right.',
-    'Pick the photo size and the paper: 4 × 6 inch photo paper, 5 × 7 inch, or A4.',
+    'Pick the photo size and the paper: 4 × 6 inch photo paper, 5 × 7 inch, A4 or US Letter.',
     'Frame the photo; every copy uses the same frame. Change the number of copies if you need fewer.',
     'Select "Make sheet", download it, and print at 100% (actual size), not "fit to page".',
   ],
@@ -18,7 +18,7 @@ export default defineContent({
     {
       name: 'Paper',
       description:
-        '4 × 6 inch is the standard photo print that shops print cheaply and fits 8 passport photos. A4 fits 30 and suits a home printer with photo paper.',
+        '4 × 6 inch is the standard photo print that shops print cheaply and fits 8 passport photos. A4 fits 30 and US Letter 28, for a home printer with photo paper.',
     },
     {
       name: 'Cutting guides',

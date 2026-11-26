@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { CheckboxInput, SegmentedControl, SingleFileTool, type ToolUiProps } from '@niftyfix/ui';
 import type { PagesPerSheetOptions } from './options';
+import { paperForLanguages } from '@niftyfix/engine-data';
 
 type Mode = PagesPerSheetOptions['mode'];
 type PerSheet = PagesPerSheetOptions['perSheet'];
@@ -36,7 +37,9 @@ function SheetDiagram({ mode, perSheet }: { mode: Mode; perSheet: PerSheet }) {
 export default function PagesPerSheet(props: ToolUiProps) {
   const [mode, setMode] = useState<Mode>(props.preset === 'booklet' ? 'booklet' : 'nup');
   const [perSheet, setPerSheet] = useState<PerSheet>(props.preset === '4' ? 4 : 2);
-  const [paper, setPaper] = useState<PagesPerSheetOptions['paper']>('a4');
+  const [paper, setPaper] = useState<PagesPerSheetOptions['paper']>(() =>
+    paperForLanguages(navigator.languages),
+  );
   const [frame, setFrame] = useState(false);
   const options: PagesPerSheetOptions = { mode, perSheet, paper, frame, fileName: '' };
 

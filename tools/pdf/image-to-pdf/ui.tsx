@@ -16,6 +16,7 @@ import {
 } from '@niftyfix/ui';
 import { MAX_IMAGES, type ImageToPdfOptions } from './options';
 import { fileInput } from '@niftyfix/tool-sdk';
+import { paperForLanguages } from '@niftyfix/engine-data';
 
 const ACCEPT =
   '.jpg,.jpeg,.png,.webp,.avif,.bmp,.gif,image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif';
@@ -23,7 +24,9 @@ const ACCEPT =
 export default function ImageToPdf({ manifest, device, run, preload, report }: ToolUiProps) {
   const urls = useRef(new ObjectUrlRegistry());
   const queue = useFileQueue(fileInput(manifest), device);
-  const [pageSize, setPageSize] = useState<ImageToPdfOptions['pageSize']>('a4');
+  const [pageSize, setPageSize] = useState<ImageToPdfOptions['pageSize']>(() =>
+    paperForLanguages(navigator.languages),
+  );
   const [orientation, setOrientation] = useState<ImageToPdfOptions['orientation']>('auto');
   const [margin, setMargin] = useState<number | null>(18);
   const job = useToolJob<null>({ run, report }, urls.current);

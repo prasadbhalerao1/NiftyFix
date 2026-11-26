@@ -37,7 +37,9 @@ function sheetContent(doc: PDFDocument, index: number): string {
 }
 
 test.describe('Pages per Sheet and Booklet', () => {
-  test('2 per sheet puts portrait pages side by side on landscape A4', async ({ page }) => {
+  test('2 per sheet puts portrait pages side by side on landscape paper, Letter in the US', async ({
+    page,
+  }) => {
     const problems = recordProblems(page);
     const frame = await openPdfTool(page, '/pdf/pages-per-sheet/', CHOOSE);
     await frame.getByTestId('file-input').setInputFiles(await a4Pdf(5));
@@ -46,8 +48,8 @@ test.describe('Pages per Sheet and Booklet', () => {
     expect(name).toBe('notes-2-per-sheet.pdf');
     expect(doc.getPageCount()).toBe(3);
     const { width, height } = doc.getPage(0).getSize();
-    expect(Math.round(width)).toBe(842);
-    expect(Math.round(height)).toBe(595);
+    expect(Math.round(width)).toBe(792);
+    expect(Math.round(height)).toBe(612);
     expect(problems).toEqual([]);
   });
 

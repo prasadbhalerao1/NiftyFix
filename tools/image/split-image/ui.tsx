@@ -9,6 +9,7 @@ import {
 } from '@niftyfix/ui';
 import { coverArea, planTiles, type Mode, type Shape } from './layout';
 import type { SplitImageOptions } from './options';
+import { paperForLanguages } from '@niftyfix/engine-data';
 
 type Paper = SplitImageOptions['paper'];
 
@@ -73,7 +74,7 @@ export default function SplitImage(props: ToolUiProps) {
   const [cols, setCols] = useState(props.preset === 'instagram' ? 3 : 2);
   const [shape, setShape] = useState<Shape>('4:5');
   const [overlap, setOverlap] = useState(5);
-  const [paper, setPaper] = useState<Paper>('a4');
+  const [paper, setPaper] = useState<Paper>(() => paperForLanguages(navigator.languages));
   useEffect(() => () => (image ? URL.revokeObjectURL(image.url) : undefined), [image]);
 
   const options: SplitImageOptions = { mode, rows, cols, shape, overlap, paper, fileName: '' };

@@ -22,6 +22,7 @@ const SHEETS: Record<string, { label: string; size: SizeMm }> = {
   '4x6': { label: '4 × 6 inch photo paper', size: { width: 101.6, height: 152.4 } },
   '5x7': { label: '5 × 7 inch photo paper', size: { width: 127, height: 177.8 } },
   a4: { label: 'A4 paper', size: { width: 210, height: 297 } },
+  letter: { label: 'US Letter paper', size: { width: 215.9, height: 279.4 } },
 };
 
 export default function PhotoSheetMaker(props: ToolUiProps) {

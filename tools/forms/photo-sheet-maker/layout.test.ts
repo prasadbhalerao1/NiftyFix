@@ -16,6 +16,10 @@ describe('bestLayout', () => {
     expect(bestLayout(SHEET_4x6, { width: 50.8, height: 50.8 }).positions).toHaveLength(2);
   });
 
+  it('fits 28 passport photos on US Letter', () => {
+    expect(bestLayout({ width: 215.9, height: 279.4 }, PHOTO_35x45).positions).toHaveLength(28);
+  });
+
   it('keeps every photo inside the sheet with a margin', () => {
     const { sheet, positions } = bestLayout({ width: 210, height: 297 }, PHOTO_35x45);
     for (const { x, y } of positions) {

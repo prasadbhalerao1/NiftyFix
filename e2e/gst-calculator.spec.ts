@@ -20,6 +20,33 @@ test.describe('GST Calculator', () => {
   });
 });
 
+test.describe('VAT and sales tax', () => {
+  test('the VAT page removes UK VAT and switches to an EU country', async ({ page }) => {
+    await page.goto('/calculators/vat-calculator/');
+    const frame = page.frameLocator('iframe[data-tool-frame]');
+    await expect(frame.getByTestId('region')).toHaveValue('uk');
+    await frame.getByText('Remove VAT', { exact: true }).click();
+    await frame.getByTestId('amount').fill('240');
+    await expect(frame.getByTestId('net')).toHaveText('£200.00');
+    await expect(frame.getByTestId('cgst')).toHaveCount(0);
+    await frame.getByTestId('region').selectOption('eu');
+    await frame.getByTestId('place').selectOption('IE');
+    await frame.getByText('Add VAT', { exact: true }).click();
+    await frame.getByTestId('amount').fill('100');
+    await expect(frame.getByTestId('gross')).toHaveText('€123.00');
+  });
+
+  test('the sales tax page adds the state and local rate', async ({ page }) => {
+    await page.goto('/calculators/sales-tax-calculator/');
+    const frame = page.frameLocator('iframe[data-tool-frame]');
+    await frame.getByTestId('amount').fill('100');
+    await expect(frame.getByTestId('gst')).toHaveText('$7.25');
+    await frame.getByTestId('place').selectOption('NY');
+    await frame.getByTestId('local-rate').fill('4.875');
+    await expect(frame.getByTestId('gross')).toHaveText('$108.88');
+  });
+});
+
 test.describe('GST invoice', () => {
   test('sums items by rate and rounds the total', async ({ page }) => {
     await page.goto('/calculators/gst-invoice-calculator/');

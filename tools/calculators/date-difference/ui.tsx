@@ -6,9 +6,11 @@ import {
   compare,
   daysBetween,
   formatYmd,
+  holidaysBetween,
   parseYmd,
   weekday,
   workingDays,
+  type HolidayCalendar,
   type Ymd,
 } from '@niftyfix/engine-data';
 import {
@@ -16,6 +18,7 @@ import {
   NumberInput,
   Panel,
   SegmentedControl,
+  SelectInput,
   StatTile,
   type ToolUiProps,
 } from '@niftyfix/ui';
@@ -37,7 +40,7 @@ const MONTHS = [
   'December',
 ];
 const readable = (d: Ymd): string => `${weekday(d)}, ${d.day} ${MONTHS[d.month - 1]} ${d.year}`;
-const n = (v: number): string => v.toLocaleString('en-IN');
+const n = (v: number): string => v.toLocaleString();
 const plural = (v: number, word: string): string => `${v} ${word}${Math.abs(v) === 1 ? '' : 's'}`;
 const today = (): string => {
   const now = new Date();
@@ -74,12 +77,21 @@ function DateField({
   );
 }
 
+type Calendar = HolidayCalendar | 'none';
+
+/** Public holidays to skip, guessed from the country in the browser's language. */
+function startCalendar(): Calendar {
+  const country = navigator.languages.map((tag) => tag.split('-')[1]?.toUpperCase()).find(Boolean);
+  return country === 'US' ? 'us-federal' : country === 'GB' ? 'england-wales' : 'none';
+}
+
 function Between() {
   const [start, setStart] = useState(today());
   const [end, setEnd] = useState('');
   const [includeEnd, setIncludeEnd] = useState(false);
   const [weekend, setWeekend] = useState<Weekend>('sat-sun');
   const [holidays, setHolidays] = useState('');
+  const [calendar, setCalendar] = useState<Calendar>(startCalendar);
   const a = parseYmd(start);
   const b = parseYmd(end);
   const [from, to] = a && b ? (compare(a, b) <= 0 ? [a, b] : [b, a]) : [null, null];
@@ -89,9 +101,12 @@ function Between() {
     .split(/[\s,]+/)
     .map((s) => parseYmd(s.trim()))
     .filter((d): d is Ymd => d !== null);
+  const last = to ? (includeEnd ? to : addDays(to, -1)) : null;
+  const publicDates =
+    from && last && calendar !== 'none' ? holidaysBetween(calendar, from, last) : [];
   const work =
-    from && to
-      ? workingDays(from, includeEnd ? to : addDays(to, -1), WEEKEND[weekend], holidayDates)
+    from && last
+      ? workingDays(from, last, WEEKEND[weekend], [...publicDates, ...holidayDates])
       : null;
 
   return (
@@ -136,8 +151,24 @@ function Between() {
               ]}
               onChange={setWeekend}
             />
+            <SelectInput<Calendar>
+              label="Public holidays"
+              value={calendar}
+              options={[
+                { value: 'none', label: 'None' },
+                { value: 'us-federal', label: 'US federal holidays' },
+                { value: 'england-wales', label: 'UK bank holidays (England and Wales)' },
+              ]}
+              onChange={setCalendar}
+              hint={
+                publicDates.length > 0
+                  ? `Skipping ${plural(publicDates.length, 'holiday')}: ${publicDates.map(formatYmd).join(', ')}.`
+                  : 'Pick a country to skip its public holidays as well.'
+              }
+              testId="calendar"
+            />
             <label class="flex flex-col gap-1.5 text-sm font-medium">
-              Holidays to skip (optional, one date per line, YYYY-MM-DD)
+              Other holidays to skip (optional, one date per line, YYYY-MM-DD)
               <textarea
                 rows={3}
                 class="w-full rounded-[var(--radius-control)] border border-stone-300 bg-paper p-2 font-mono text-sm font-normal dark:border-stone-700 dark:bg-stone-900"

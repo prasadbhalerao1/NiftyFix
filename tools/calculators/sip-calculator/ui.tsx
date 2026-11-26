@@ -1,20 +1,42 @@
 import { useMemo, useState } from 'preact/hooks';
-import { NumberInput, Panel, SegmentedControl, StatTile, type ToolUiProps } from '@niftyfix/ui';
-import { growth, inr, inTodaysMoney, inWords, sipForGoal } from './sip';
+import { amountInWords, CURRENCIES, formatMoney } from '@niftyfix/engine-data';
+import {
+  CurrencySelect,
+  NumberInput,
+  Panel,
+  SegmentedControl,
+  StatTile,
+  useCurrency,
+  type ToolUiProps,
+} from '@niftyfix/ui';
+import { growth, inTodaysMoney, sipForGoal } from './sip';
 
 type Mode = 'sip' | 'lumpsum' | 'goal';
 
+/** Starting figures: an Indian mutual fund SIP, or a typical monthly investment elsewhere. */
+const START = {
+  india: { monthly: 10_000, lumpsum: 500_000, goal: 10_000_000, rate: 12, inflation: 6 },
+  world: { monthly: 500, lumpsum: 10_000, goal: 1_000_000, rate: 7, inflation: 3 },
+};
+
 export default function SipCalculator({ preset }: ToolUiProps) {
+  // SIP, lumpsum and step-up are Indian terms, so those pages open in rupees;
+  // the investment calculator page opens in the visitor's own currency.
+  const [currency, setCurrency] = useCurrency(preset === 'invest' ? undefined : 'INR');
+  const indian = currency === 'INR';
+  const start = START[indian ? 'india' : 'world'];
+  const money = (value: number): string => formatMoney(value, currency);
+  const inWords = (value: number): string => amountInWords(value, currency);
   const [mode, setMode] = useState<Mode>(
     preset === 'lumpsum' ? 'lumpsum' : preset === 'goal' ? 'goal' : 'sip',
   );
-  const [monthly, setMonthly] = useState<number | null>(10_000);
-  const [lumpsum, setLumpsum] = useState<number | null>(500_000);
-  const [goal, setGoal] = useState<number | null>(10_000_000);
-  const [rate, setRate] = useState<number | null>(12);
+  const [monthly, setMonthly] = useState<number | null>(start.monthly);
+  const [lumpsum, setLumpsum] = useState<number | null>(start.lumpsum);
+  const [goal, setGoal] = useState<number | null>(start.goal);
+  const [rate, setRate] = useState<number | null>(start.rate);
   const [years, setYears] = useState<number | null>(15);
   const [stepUp, setStepUp] = useState<number | null>(preset === 'step-up' ? 10 : 0);
-  const [inflation, setInflation] = useState<number | null>(6);
+  const [inflation, setInflation] = useState<number | null>(start.inflation);
 
   const valid =
     rate !== null && rate >= 0 && rate <= 50 && years !== null && years > 0 && years <= 60;
@@ -42,20 +64,21 @@ export default function SipCalculator({ preset }: ToolUiProps) {
     <div class="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <Panel title="Investment">
         <div class="flex flex-col gap-4">
+          <CurrencySelect value={currency} onChange={setCurrency} />
           <SegmentedControl<Mode>
             label="Calculate"
             value={mode}
             options={[
-              { value: 'sip', label: 'SIP' },
-              { value: 'lumpsum', label: 'Lumpsum' },
+              { value: 'sip', label: indian ? 'SIP' : 'Monthly' },
+              { value: 'lumpsum', label: indian ? 'Lumpsum' : 'One-time' },
               { value: 'goal', label: 'Goal' },
             ]}
             onChange={setMode}
           />
           {mode === 'sip' ? (
             <NumberInput
-              label="Monthly SIP"
-              suffix="₹"
+              label={indian ? 'Monthly SIP' : 'Monthly contribution'}
+              suffix={CURRENCIES[currency].symbol}
               value={monthly}
               min={100}
               step={500}
@@ -66,7 +89,7 @@ export default function SipCalculator({ preset }: ToolUiProps) {
           {mode === 'lumpsum' ? (
             <NumberInput
               label="One-time investment"
-              suffix="₹"
+              suffix={CURRENCIES[currency].symbol}
               value={lumpsum}
               min={1}
               step={10000}
@@ -77,7 +100,7 @@ export default function SipCalculator({ preset }: ToolUiProps) {
           {mode === 'goal' ? (
             <NumberInput
               label="Target amount"
-              suffix="₹"
+              suffix={CURRENCIES[currency].symbol}
               value={goal}
               min={1}
               step={100000}
@@ -114,7 +137,7 @@ export default function SipCalculator({ preset }: ToolUiProps) {
               max={50}
               step={1}
               onChange={setStepUp}
-              hint="Raise the SIP every year, for example with your salary."
+              hint={`Raise the ${indian ? 'SIP' : 'contribution'} every year, for example with your salary.`}
               testId="step-up"
             />
           ) : null}
@@ -139,8 +162,8 @@ export default function SipCalculator({ preset }: ToolUiProps) {
         {goalSip !== null ? (
           <Panel>
             <p class="text-lg" data-testid="goal-sip">
-              Invest <span class="font-semibold">{inr(goalSip)}</span> a month to reach{' '}
-              {inr(goal ?? 0)} ({inWords(goal ?? 0)}).
+              Invest <span class="font-semibold">{money(goalSip)}</span> a month to reach{' '}
+              {money(goal ?? 0)} ({inWords(goal ?? 0)}).
             </p>
           </Panel>
         ) : null}
@@ -149,20 +172,20 @@ export default function SipCalculator({ preset }: ToolUiProps) {
             <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
               <StatTile
                 label="You invest"
-                value={inr(result.invested)}
+                value={money(result.invested)}
                 hint={inWords(result.invested)}
               />
-              <StatTile label="Gains" value={inr(result.gains)} hint={inWords(result.gains)} />
+              <StatTile label="Gains" value={money(result.gains)} hint={inWords(result.gains)} />
               <StatTile
                 label="Total value"
-                value={inr(result.value)}
+                value={money(result.value)}
                 hint={inWords(result.value)}
                 emphasis
                 testId="total-value"
               />
               <StatTile
                 label="In today's money"
-                value={real === null ? '-' : inr(real)}
+                value={real === null ? '-' : money(real)}
                 hint={`at ${inflation ?? 0}% inflation`}
               />
             </div>
@@ -192,8 +215,8 @@ export default function SipCalculator({ preset }: ToolUiProps) {
                       {result.rows.map((row) => (
                         <tr key={row.year} class="border-t border-stone-200 dark:border-stone-700">
                           <td class="py-1 text-left">{row.year}</td>
-                          <td class="py-1">{inr(row.invested)}</td>
-                          <td class="py-1 font-medium">{inr(row.value)}</td>
+                          <td class="py-1">{money(row.invested)}</td>
+                          <td class="py-1 font-medium">{money(row.value)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -204,8 +227,8 @@ export default function SipCalculator({ preset }: ToolUiProps) {
           </>
         ) : null}
         <p class="text-xs text-stone-600 dark:text-stone-400">
-          Mutual fund returns are not guaranteed; this shows what a steady return would give. Past
-          returns do not predict future ones.
+          {indian ? 'Mutual fund' : 'Investment'} returns are not guaranteed; this shows what a
+          steady return would give. Past returns do not predict future ones.
         </p>
       </div>
     </div>

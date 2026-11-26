@@ -26,4 +26,14 @@ test.describe('SIP Calculator', () => {
     await frame.getByTestId('years').fill('1');
     await expect(frame.getByTestId('total-value')).toContainText('1,12,683');
   });
+
+  test('the investment calculator opens in dollars and switches to pounds', async ({ page }) => {
+    await page.goto('/calculators/investment-calculator/');
+    const frame = toolFrame(page);
+    await expect(frame.getByTestId('currency')).toHaveValue('USD');
+    await frame.getByTestId('years').fill('20');
+    await expect(frame.getByTestId('total-value')).toContainText('$261,983');
+    await frame.getByTestId('currency').selectOption('GBP');
+    await expect(frame.getByTestId('total-value')).toContainText('£261,983');
+  });
 });

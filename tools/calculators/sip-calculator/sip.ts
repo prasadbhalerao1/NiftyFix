@@ -60,14 +60,3 @@ export function sipForGoal(target: number, rate: number, years: number): number 
 /** Today's buying power of a future amount, at `inflation` percent a year. */
 export const inTodaysMoney = (amount: number, inflation: number, years: number): number =>
   amount / (1 + inflation / 100) ** years;
-
-/** Indian rupee formatting, whole rupees, with lakh/crore grouping. */
-export const inr = (value: number): string => `₹${Math.round(value).toLocaleString('en-IN')}`;
-
-/** Short words for big amounts: 12.5 lakh, 1.2 crore. */
-export function inWords(value: number): string {
-  const v = Math.abs(value);
-  if (v >= 1e7) return `${(value / 1e7).toFixed(2).replace(/\.?0+$/, '')} crore`;
-  if (v >= 1e5) return `${(value / 1e5).toFixed(2).replace(/\.?0+$/, '')} lakh`;
-  return Math.round(value).toLocaleString('en-IN');
-}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { growth, inTodaysMoney, inWords, sipForGoal } from './sip';
+import { growth, inTodaysMoney, sipForGoal } from './sip';
 
 describe('growth', () => {
   it('matches the standard SIP formula for a flat SIP', () => {
@@ -29,9 +29,7 @@ describe('goals and helpers', () => {
     expect(sipForGoal(120_000, 0, 1)).toBe(10_000);
   });
 
-  it('adjusts for inflation and writes lakh and crore', () => {
+  it('adjusts for inflation', () => {
     expect(inTodaysMoney(1_000_000, 6, 10)).toBeCloseTo(558_394.78, 1);
-    expect(inWords(2_323_391)).toBe('23.23 lakh');
-    expect(inWords(15_000_000)).toBe('1.5 crore');
   });
 });

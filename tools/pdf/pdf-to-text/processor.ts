@@ -62,7 +62,7 @@ export default defineProcessor({
         bytes: blob.size,
         facts: [
           { label: 'Pages read', value: String(pages.length) },
-          { label: 'Characters', value: characters.toLocaleString('en-IN') },
+          { label: 'Characters', value: characters.toLocaleString() },
           { label: 'File size', value: formatBytes(blob.size) },
         ],
         verification,

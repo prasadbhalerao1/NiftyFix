@@ -145,8 +145,8 @@ export default defineContent({
       slug: 'mortgage-calculator',
       preset: 'mortgage',
       label: 'Mortgage (US)',
-      h1: 'Mortgage calculator with taxes, insurance and PMI',
-      seoTitle: 'Mortgage Calculator: payment with tax, insurance, PMI | NiftyFix',
+      h1: 'Mortgage calculator with taxes, insurance, PMI and extra payments',
+      seoTitle: 'Mortgage Calculator with taxes, PMI and extra payments | NiftyFix',
       seoDescription:
         'Calculate your monthly mortgage payment with property tax, homeowners insurance, PMI and HOA, plus extra payments and an amortization table. Free.',
       intro:
@@ -174,7 +174,7 @@ export default defineContent({
       preset: 'uk-mortgage',
       label: 'Mortgage (UK)',
       h1: 'Mortgage calculator UK: monthly repayments and overpayments',
-      seoTitle: 'Mortgage Calculator UK: repayments, overpayments, free | NiftyFix',
+      seoTitle: 'Mortgage Calculator UK with overpayments, free | NiftyFix',
       seoDescription:
         'Work out UK mortgage monthly repayments in pounds, repayment or interest only, with loan to value, overpayment savings and a yearly balance table.',
       intro:

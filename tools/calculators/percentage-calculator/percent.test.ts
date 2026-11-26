@@ -25,7 +25,8 @@ describe('percentages', () => {
   });
 
   it('formats with Indian grouping and no trailing zeros', () => {
-    expect(format(1234567.5)).toBe('12,34,567.5');
+    expect(format(1234567.5, 4, 'en-IN')).toBe('12,34,567.5');
+    expect(format(1234567.5, 4, 'en-US')).toBe('1,234,567.5');
     expect(format(1 / 3)).toBe('0.3333');
     expect(format(null)).toBe('');
   });

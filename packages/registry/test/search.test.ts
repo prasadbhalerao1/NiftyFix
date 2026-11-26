@@ -48,6 +48,14 @@ const records: SearchRecord[] = [
     category: 'PDF',
     terms: 'repair pdf pdf',
   },
+  {
+    kind: 'tool',
+    id: 'image.image-color-picker',
+    name: 'Image Colour Picker',
+    path: '/image/image-color-picker/',
+    category: 'Image',
+    terms: 'image colour picker color picker from image eyedropper',
+  },
 ];
 const ids = (query: string): string[] => searchRecords(records, query).map((r) => r.id);
 
@@ -69,6 +77,12 @@ describe('searchRecords', () => {
     expect(ids('combine pdf')[0]).toBe('pdf.merge-pdf');
     expect(ids('mer')[0]).toBe('pdf.merge-pdf');
     expect(ids('exam form')[0]).toBe('forms.photo-resizer');
+  });
+
+  it('treats British and American spellings alike', () => {
+    expect(queryTokens('colour picker')).toEqual(['color', 'picker']);
+    expect(ids('colour picker')[0]).toBe('image.image-color-picker');
+    expect(ids('color picker')[0]).toBe('image.image-color-picker');
   });
 
   it('finds format pairs, including planned tools without a page', () => {

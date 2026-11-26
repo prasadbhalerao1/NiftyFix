@@ -9,7 +9,7 @@ import {
 } from '@niftyfix/ui';
 import { LIMITS, repeatedWords, textStats } from './stats';
 
-const number = (n: number): string => n.toLocaleString('en-IN');
+const number = (n: number): string => n.toLocaleString();
 const minutes = (n: number): string => (n === 0 ? '0 min' : n === 1 ? 'under 1 min' : `${n} min`);
 
 export default function WordCounter(_props: ToolUiProps) {

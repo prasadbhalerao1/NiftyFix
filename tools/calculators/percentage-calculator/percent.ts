@@ -24,9 +24,12 @@ export const applyPercent = (value: number, percent: number): number | null =>
 export const reversePercent = (result: number, percent: number): number | null =>
   percent === -100 ? null : finite(result / (1 + percent / 100));
 
-/** Round to at most `places` decimals, dropping trailing zeros, in Indian digit grouping. */
-export function format(value: number | null, places = 4): string {
+/**
+ * Round to at most `places` decimals, dropping trailing zeros, grouped the
+ * visitor's way (12,34,567 in India, 1,234,567 elsewhere).
+ */
+export function format(value: number | null, places = 4, locale?: string): string {
   if (value === null) return '';
   const rounded = Math.round(value * 10 ** places) / 10 ** places;
-  return rounded.toLocaleString('en-IN', { maximumFractionDigits: places });
+  return rounded.toLocaleString(locale, { maximumFractionDigits: places });
 }

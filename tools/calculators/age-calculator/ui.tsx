@@ -30,7 +30,7 @@ const MONTHS = [
   'December',
 ];
 const readable = (d: Ymd): string => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`;
-const n = (value: number): string => value.toLocaleString('en-IN');
+const n = (value: number): string => value.toLocaleString();
 const plural = (value: number, word: string): string => `${value} ${word}${value === 1 ? '' : 's'}`;
 
 const DATE_INPUT =

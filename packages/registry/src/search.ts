@@ -28,15 +28,46 @@ const STOPWORDS = new Set(
 /** "50 kb", "50kb", "1.5 MB" → "50kb", "1.5mb", so sizes match intent slugs. */
 const SIZE = /(\d+(?:\.\d+)?)\s*(kb|mb)\b/g;
 
+/** British spellings read as American ones, on both sides, so "colour" finds "color" and back. */
+const US_SPELLING: Record<string, string> = {
+  colour: 'color',
+  colours: 'colors',
+  colourise: 'colorize',
+  coloured: 'colored',
+  grey: 'gray',
+  greyscale: 'grayscale',
+  centre: 'center',
+  organise: 'organize',
+  optimise: 'optimize',
+  sanitise: 'sanitize',
+  stabilise: 'stabilize',
+  normaliser: 'normalizer',
+  equaliser: 'equalizer',
+  visualiser: 'visualizer',
+  licence: 'license',
+};
+const spelling = (word: string): string => US_SPELLING[word] ?? word;
+
 export function queryTokens(query: string): string[] {
   const normalised = query
     .toLowerCase()
     .replace(SIZE, '$1$2')
     .replace(/[^\p{L}\p{N}.]+/gu, ' ');
-  return [...new Set(normalised.split(' ').filter((word) => word && !STOPWORDS.has(word)))];
+  return [
+    ...new Set(
+      normalised
+        .split(' ')
+        .filter((word) => word && !STOPWORDS.has(word))
+        .map(spelling),
+    ),
+  ];
 }
 
-const words = (text: string): string[] => text.toLowerCase().split(/[^\p{L}\p{N}.]+/u);
+const words = (text: string): string[] =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}.]+/u)
+    .map(spelling);
 
 /** A token matches a word it starts (prefix search while typing), or a size exactly. */
 function matches(token: string, candidates: readonly string[]): boolean {

@@ -52,7 +52,7 @@ export default function TextRepeater(_props: ToolUiProps) {
           <div class="flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-sm" data-testid="repeat-stats">
-                {length.toLocaleString('en-IN')} characters
+                {length.toLocaleString()} characters
                 {length > WHATSAPP_LIMIT ? ' · longer than one WhatsApp message' : ''}
               </p>
               <div class="flex flex-wrap gap-2">
